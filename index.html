@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PLAY — Игровой портал нового поколения</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Inter и Rajdhani для игрового стиля -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Настройка конфигурации Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0E14',
+                            card: '#131823',
+                            accent: '#6366F1',
+                            neon: '#00F0FF',
+                            purple: '#A855F7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-accent selection:text-white min-h-screen flex flex-col">
+
+    <!-- Шапка сайта (Навигация) -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-brand-dark/80 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-cyan-400">
+                        NEXUS<span class="text-indigo-500">PLAY</span>
+                    </span>
+                </a>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#catalog" class="text-white hover:text-cyan-400 transition-colors">Каталог игр</a>
+                    <a href="#popular" class="hover:text-cyan-400 transition-colors">Популярное</a>
+                    <a href="#new" class="hover:text-cyan-400 transition-colors">Новинки</a>
+                    <a href="#tournaments" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        Турниры
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-rose-500/20 text-rose-400 rounded-md border border-rose-500/30">Live</span>
+                    </a>
+                </nav>
+
+                <!-- Поиск и профиль -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="searchInput" placeholder="Поиск игры..." 
+                            class="w-48 lg:w-64 bg-slate-900/90 border border-slate-700/80 text-sm rounded-xl pl-9 pr-4 py-2 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <button onclick="showNotification('Авторизация временно недоступна в демо-режиме')" 
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all active:scale-95">
+                        Войти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-grow">
+        
+        <!-- Главный баннер (Hero Section) -->
+        <section class="relative overflow-hidden py-12 sm:py-20 border-b border-slate-800/60">
+            <!-- Фоновые декоративные градиенты -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-brand-card to-slate-900 border border-slate-800 p-6 sm:p-10 lg:p-14 shadow-2xl relative overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                Выбор редакции 2026
+                            </div>
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                Погрузись в мир <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500">бесконечных приключений</span>
+                            </h1>
+                            <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                                Играйте в лучшие браузерные и облачные игры без скачивания. Мгновенный запуск, таблица лидеров и тысячи игроков онлайн прямо сейчас.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5">
+                                    Выбрать игру
+                                </a>
+                                <button onclick="openGameModal('Cyber Odyssey 2099', 'Киберпанк / Экшен', '4.9', 'Исследуйте неоновые трущобы мегаполиса будущего, взламывайте корпоративные сети и сражайтесь с кибер-наемниками в динамичном экшене от третьего лица.')" 
+                                    class="px-6 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 transition-all flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                    </svg>
+                                    Игра дня
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Декоративная карточка игры в Hero-блоке -->
+                        <div class="lg:col-span-5">
+                            <a href="#game-cyber" onclick="event.preventDefault(); openGameModal('Cyber Odyssey 2099', 'Киберпанк / Экшен', '4.9', 'Исследуйте неоновые трущобы мегаполиса будущего, взламывайте корпоративные сети и сражайтесь с кибер-наемниками в динамичном экшене от третьего лица.')" 
+                               class="block group relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-900">
+                                <img src="https://placehold.co/800x550/1e1b4b/38bdf8?text=CYBER+ODYSSEY+2099" 
+                                     onerror="this.src='https://placehold.co/800x550/0f172a/ffffff?text=Game+Preview'" 
+                                     alt="Cyber Odyssey 2099" 
+                                     class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                                <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-semibold backdrop-blur-sm border border-cyan-500/30">
+                                            ХИТ СЕЗОНА
+                                        </span>
+                                        <span class="flex items-center gap-1 text-amber-400 text-sm font-bold">
+                                            ★ 4.9
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                        Cyber Odyssey 2099
+                                    </h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm mt-1">14,280 игроков онлайн</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция каталога игр -->
+        <section id="catalog" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Заголовок и фильтры жанров -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Популярные игры</h2>
+                    <p class="text-slate-400 text-sm mt-1">Нажмите на любую карточку, чтобы начать игру</p>
+                </div>
+
+                <!-- Кнопки фильтрации -->
+                <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                    <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all">
+                        Все игры
+                    </button>
+                    <button data-category="action" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60 transition-all">
+                        Экшен
+                    </button>
+                    <button data-category="rpg" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60 transition-all">
+                        RPG
+                    </button>
+                    <button data-category="racing" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60 transition-all">
+                        Гонки
+                    </button>
+                    <button data-category="strategy" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60 transition-all">
+                        Стратегии
+                    </button>
+                </div>
+            </div>
+
+            <!-- Мобильный поиск -->
+            <div class="sm:hidden mb-6">
+                <input type="text" id="mobileSearchInput" placeholder="Поиск по названию игры..." 
+                    class="w-full bg-slate-900 border border-slate-700 text-sm rounded-xl px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+            </div>
+
+            <!-- Сетка карточек-ссылок игр -->
+            <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- Карточка 1: Экшен -->
+                <a href="#play-neon-drift" data-category="racing" data-title="Neon Drift: Tokyo"
+                   onclick="event.preventDefault(); openGameModal('Neon Drift: Tokyo', 'Гонки / Аркада', '4.8', 'Ночные уличные гонки по скоростным магистралям Токио. Тюнингуйте спорткары и станьте королем дрифта.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <!-- Обложка карточки -->
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/0f172a/22d3ee?text=NEON+DRIFT:+TOKYO" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Neon+Drift'"
+                             alt="Neon Drift: Tokyo" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        
+                        <!-- Бейдж -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-cyan-400 text-xs font-semibold border border-cyan-500/30">
+                            Гонки
+                        </span>
+                        
+                        <!-- Рейтинг -->
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.8
+                        </span>
+
+                        <!-- Иконка Play при наведении -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center shadow-lg shadow-cyan-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Контент карточки -->
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-1">
+                                Neon Drift: Tokyo
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Ночные уличные гонки по скоростным магистралям Токио с реалистичной физикой заносов.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                3.4k онлайн
+                            </span>
+                            <span class="text-indigo-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 2: RPG -->
+                <a href="#play-shadow-realms" data-category="rpg" data-title="Shadow Realms"
+                   onclick="event.preventDefault(); openGameModal('Shadow Realms', 'Фэнтези / RPG', '4.9', 'Эпическая ролевая игра в мрачном фэнтези-мире. Создайте героя, исследуйте подземелья и победите древних драконов.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/2e1065/c084fc?text=SHADOW+REALMS" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Shadow+Realms'"
+                             alt="Shadow Realms" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-purple-400 text-xs font-semibold border border-purple-500/30">
+                            RPG
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.9
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-purple-500 text-white flex items-center justify-center shadow-lg shadow-purple-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-400 transition-colors line-clamp-1">
+                                Shadow Realms
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Эпическая ролевая игра в мрачном фэнтези-мире с глубокой прокачкой и кооперативными рейдами.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                8.1k онлайн
+                            </span>
+                            <span class="text-purple-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 3: Стратегия -->
+                <a href="#play-star-command" data-category="strategy" data-title="Star Command: Orion"
+                   onclick="event.preventDefault(); openGameModal('Star Command: Orion', 'Космическая стратегия', '4.7', 'Стройте космические флотилии, колонизируйте экзопланеты и участвуйте в масштабных галактических войнах.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/172554/60a5fa?text=STAR+COMMAND" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Star+Command'"
+                             alt="Star Command: Orion" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-blue-400 text-xs font-semibold border border-blue-500/30">
+                            Стратегия
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.7
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-blue-400 transition-colors line-clamp-1">
+                                Star Command: Orion
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Стройте космические флотилии, колонизируйте экзопланеты и побеждайте в галактических войнах.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                5.2k онлайн
+                            </span>
+                            <span class="text-blue-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 4: Экшен -->
+                <a href="#play-apex-strike" data-category="action" data-title="Apex Strike Force"
+                   onclick="event.preventDefault(); openGameModal('Apex Strike Force', 'Тактический шутер', '4.9', 'Динамичный командный шутер 5 на 5 с разрушаемым окружением, уникальными оперативниками и рейтинговыми матчами.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-rose-500/60 hover:shadow-xl hover:shadow-rose-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/4c0519/fb7185?text=APEX+STRIKE" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Apex+Strike'"
+                             alt="Apex Strike Force" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-rose-400 text-xs font-semibold border border-rose-500/30">
+                            Экшен
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.9
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-lg shadow-rose-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-rose-400 transition-colors line-clamp-1">
+                                Apex Strike Force
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Тактический командный шутер 5 на 5 с разрушаемым окружением и уникальными оперативниками.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                19.5k онлайн
+                            </span>
+                            <span class="text-rose-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 5: RPG -->
+                <a href="#play-aether-chronicles" data-category="rpg" data-title="Aether Chronicles"
+                   onclick="event.preventDefault(); openGameModal('Aether Chronicles', 'JRPG / Приключения', '4.8', 'Красочное приключение в небесном архипелаге. Управляйте дирижаблем и раскройте тайны древней цивилизации.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-emerald-500/60 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/064e3b/34d399?text=AETHER+CHRONICLES" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Aether+Chronicles'"
+                             alt="Aether Chronicles" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-emerald-400 text-xs font-semibold border border-emerald-500/30">
+                            RPG
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.8
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1">
+                                Aether Chronicles
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Красочное приключение в небесном архипелаге. Управляйте дирижаблем и исследуйте парящие острова.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                4.6k онлайн
+                            </span>
+                            <span class="text-emerald-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 6: Гонки -->
+                <a href="#play-rally-xtreme" data-category="racing" data-title="Rally Xtreme Offroad"
+                   onclick="event.preventDefault(); openGameModal('Rally Xtreme Offroad', 'Ралли / Симулятор', '4.6', 'Экстремальные гонки по бездорожью, грязи и снежным трассам с динамической сменой погоды.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-amber-500/60 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/451a03/fbbf24?text=RALLY+XTREME" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Rally+Xtreme'"
+                             alt="Rally Xtreme Offroad" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-semibold border border-amber-500/30">
+                            Гонки
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.6
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-1">
+                                Rally Xtreme Offroad
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Экстремальные гонки по бездорожью и горным серпантинам с динамической сменой погоды.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                2.1k онлайн
+                            </span>
+                            <span class="text-amber-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 7: Стратегия -->
+                <a href="#play-kingdom-clash" data-category="strategy" data-title="Kingdom Clash TD"
+                   onclick="event.preventDefault(); openGameModal('Kingdom Clash TD', 'Tower Defense / Стратегия', '4.7', 'Защитите свою цитадель от орд гоблинов и троллей. Стройте магические башни и улучшайте героев.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-sky-500/60 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/0c4a6e/38bdf8?text=KINGDOM+CLASH" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Kingdom+Clash'"
+                             alt="Kingdom Clash TD" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-sky-400 text-xs font-semibold border border-sky-500/30">
+                            Стратегия
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.7
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shadow-lg shadow-sky-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-sky-400 transition-colors line-clamp-1">
+                                Kingdom Clash TD
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Защитите свою цитадель от волн противников. Комбинируйте магические башни и заклинания.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                6.8k онлайн
+                            </span>
+                            <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 8: Экшен -->
+                <a href="#play-mech-arena" data-category="action" data-title="Mech Arena: Titan"
+                   onclick="event.preventDefault(); openGameModal('Mech Arena: Titan', 'Меха-экшен', '4.8', 'Управляйте гигантскими боевыми роботами на футуристических аренах. Настраивайте вооружение и сокрушайте врагов.')"
+                   class="game-card group flex flex-col rounded-2xl bg-brand-card border border-slate-800/90 overflow-hidden hover:border-orange-500/60 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="https://placehold.co/600x375/431407/fb923c?text=MECH+ARENA" 
+                             onerror="this.src='https://placehold.co/600x375/1e293b/ffffff?text=Mech+Arena'"
+                             alt="Mech Arena: Titan" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-orange-400 text-xs font-semibold border border-orange-500/30">
+                            Экшен
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-amber-400 text-xs font-bold flex items-center gap-1">
+                            ★ 4.8
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-slate-950/40 backdrop-blur-[2px]">
+                            <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/50 transform scale-75 group-hover:scale-100 transition-transform">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-orange-400 transition-colors line-clamp-1">
+                                Mech Arena: Titan
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1.5 line-clamp-2">
+                                Управляйте гигантскими боевыми роботами на футуристических аренах в командных сражениях.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-emerald-400 flex items-center gap-1.5 font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                9.3k онлайн
+                            </span>
+                            <span class="text-orange-400 font-semibold group-hover:translate-x-1 transition-transform">
+                                Играть →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Сообщение, если ничего не найдено -->
+            <div id="emptyState" class="hidden text-center py-16 bg-brand-card/50 rounded-3xl border border-slate-800/80 mt-6">
+                <p class="text-slate-400 text-lg font-medium">Игры по вашему запросу не найдены</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors">
+                    Сбросить фильтры
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Секция преимуществ портала -->
+        <section class="border-t border-slate-800/60 bg-slate-900/30 py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-brand-card border border-slate-800/80 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white">Мгновенный запуск</h3>
+                            <p class="text-slate-400 text-sm mt-1">Никаких установок и ожиданий — запускайте игры в один клик прямо в браузере.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-brand-card border border-slate-800/80 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white">Кроссплатформенность</h3>
+                            <p class="text-slate-400 text-sm mt-1">Продолжайте игру на ПК, планшете или смартфоне с единым облачным сохранением.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-brand-card border border-slate-800/80 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white">Еженедельные турниры</h3>
+                            <p class="text-slate-400 text-sm mt-1">Соревнуйтесь с другими игроками, занимайте призовые места и получайте награды.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта (Footer) -->
+    <footer class="border-t border-slate-800/80 bg-brand-dark py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-lg text-slate-300">NEXUS<span class="text-indigo-500">PLAY</span></span>
+                <span>© 2026 Все права защищены.</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="hover:text-slate-300 transition-colors">Правила</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Конфиденциальность</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Разработчикам</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Поддержка</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно предпросмотра игры -->
+    <div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-brand-card border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform transition-all relative">
+            <button onclick="closeGameModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 text-xs font-semibold mb-3" id="modalGenre">
+                Жанр
+            </div>
+            
+            <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" id="modalTitle">Название игры</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-sm" id="modalRating">★ 4.9</span>
+            </div>
+            
+            <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed" id="modalDesc">
+                Описание игры...
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
+                <button onclick="launchGame()" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold text-center shadow-lg shadow-indigo-500/25 transition-all">
+                    Запустить игру сейчас
+                </button>
+                <button onclick="closeGameModal()" class="py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) вместо alert() -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-800 border border-indigo-500/50 text-white text-sm font-medium shadow-2xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+        <span id="toastText">Уведомление</span>
+    </div>
+
+    <!-- Скрипты для фильтрации, поиска и интерактивности -->
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const gameCards = document.querySelectorAll('.game-card');
+        const searchInput = document.getElementById('searchInput');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        const emptyState = document.getElementById('emptyState');
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // Функция фильтрации карточек
+        function filterGames() {
+            let visibleCount = 0;
+
+            gameCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.getAttribute('data-title').toLowerCase();
+
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                const matchesSearch = title.includes(currentSearch.toLowerCase().trim());
+
+                if (matchesCategory && matchesSearch) {
+                    card.classList.remove('hidden');
+                    card.classList.add('flex');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('flex');
+                }
+            });
+
+            // Показываем заглушку, если игр не найдено
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Обработчики кнопок категорий
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+                    b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700/60');
+                });
+
+                btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700/60');
+                btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+
+                currentCategory = btn.getAttribute('data-category');
+                filterGames();
+            });
+        });
+
+        // Обработчики поиска
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                if (mobileSearchInput) mobileSearchInput.value = currentSearch;
+                filterGames();
+            });
+        }
+
+        if (mobileSearchInput) {
+            mobileSearchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                if (searchInput) searchInput.value = currentSearch;
+                filterGames();
+            });
+        }
+
+        // Сброс фильтров
+        function resetFilters() {
+            currentCategory = 'all';
+            currentSearch = '';
+            if (searchInput) searchInput.value = '';
+            if (mobileSearchInput) mobileSearchInput.value = '';
+            filterButtons[0].click();
+        }
+
+        // Управление модальным окном игры
+        const gameModal = document.getElementById('gameModal');
+        function openGameModal(title, genre, rating, desc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalGenre').textContent = genre;
+            document.getElementById('modalRating').textContent = '★ ' + rating;
+            document.getElementById('modalDesc').textContent = desc;
+            gameModal.classList.remove('hidden');
+            gameModal.classList.add('flex');
+        }
+
+        function closeGameModal() {
+            gameModal.classList.add('hidden');
+            gameModal.classList.remove('flex');
+        }
+
+        // Закрытие модального окна по клику на фон
+        gameModal.addEventListener('click', (e) => {
+            if (e.target === gameModal) closeGameModal();
+        });
+
+        // Имитация запуска игры и вывод уведомления
+        function launchGame() {
+            const title = document.getElementById('modalTitle').textContent;
+            closeGameModal();
+            showNotification(`Запуск игры «${title}»... Подключение к серверу`);
+        }
+
+        let toastTimeout;
+        function showNotification(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
